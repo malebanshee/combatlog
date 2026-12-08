@@ -8,7 +8,8 @@
 
 支持的网站：
 
-- [WarcraftLogs](https://www.warcraftlogs.com)（魔兽世界）
+- [WarcraftLogs](https://www.warcraftlogs.com)（魔兽世界正式服）
+  - 本中文版额外加入了魔兽世界各版本的 WCL 站点：怀旧服（classic）、周年服（fresh）、探索赛季（sod）、经典旧世（vanilla）、时光服（cn.titan）、无限服（forever）。这些是本 fork 新增的，尚在测试中
 - [FFLogs](https://www.fflogs.com/)（最终幻想14）
 - [ESOLogs](https://www.esologs.com/)（上古卷轴OL）
 - [SWTORLogs](https://www.swtorlogs.com/)（星球大战：旧共和国）
@@ -59,7 +60,7 @@ python3 wcl-upload.py WoWCombatLog-041225_203000.txt \
 | -------------- | ---------- | ----------------------------------------------------------------------------- |
 | `--email`      | _（必填）_ | 账号邮箱                                                                      |
 | `--password`   | _（必填）_ | 账号密码                                                                      |
-| `--game`       | `warcraft` | `warcraft`、`ff`、`eso`、`swtor` 或 `fellowship`                              |
+| `--game`       | `warcraft` | `warcraft`（正式服）、`classic`、`fresh`、`sod`、`vanilla`、`titan`、`forever`、`ff`、`eso`、`swtor` 或 `fellowship` |
 | `--region`     | `2`        | 魔兽世界：1=美服，2=欧服，3=韩服，4=台服，5=国服。其他游戏可能有各自的代码（通常 1=北美，2=欧洲） |
 | `--visibility` | `2`        | 0=公开，1=私密，2=不公开列出                                                  |
 | `--guild-id`   | _无_       | 报告要关联的公会 ID                                                           |
