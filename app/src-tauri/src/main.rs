@@ -70,7 +70,7 @@ async fn pick_log_file(app: AppHandle) -> Option<FileInfo> {
     let (tx, rx) = tokio::sync::oneshot::channel();
     app.dialog()
         .file()
-        .add_filter("Combat log", &["txt"])
+        .add_filter("战斗日志", &["txt"])
         .pick_file(move |path| {
             let _ = tx.send(path);
         });
@@ -84,7 +84,7 @@ async fn pick_log_file(app: AppHandle) -> Option<FileInfo> {
 fn file_info(path: String) -> Result<FileInfo, String> {
     let pb = std::path::PathBuf::from(&path);
     if !pb.is_file() {
-        return Err(format!("not a file: {path}"));
+        return Err(format!("不是文件：{path}"));
     }
     Ok(describe_file(&pb))
 }
@@ -178,7 +178,7 @@ async fn pick_log_directory(app: AppHandle) -> Option<FileInfo> {
 fn dir_info(path: String) -> Result<FileInfo, String> {
     let pb = std::path::PathBuf::from(&path);
     if !pb.is_dir() {
-        return Err(format!("not a directory: {path}"));
+        return Err(format!("不是目录：{path}"));
     }
     Ok(describe_file(&pb))
 }
@@ -192,7 +192,7 @@ async fn start_live_log(
     let (rx, my_gen) = {
         let mut guard = state.0.lock().unwrap();
         if guard.1.as_ref().map(|tx| !tx.is_closed()).unwrap_or(false) {
-            return Err("live log already running".into());
+            return Err("实时记录已在运行".into());
         }
         let (tx, rx) = tokio::sync::watch::channel(false);
         guard.0 += 1;
@@ -219,7 +219,7 @@ fn stop_live_log(state: tauri::State<'_, LiveLogState>) -> Result<(), String> {
             let _ = tx.send(true);
             Ok(())
         }
-        None => Err("no live log running".into()),
+        None => Err("没有正在运行的实时记录".into()),
     }
 }
 
@@ -363,7 +363,7 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
         .unwrap_or("log.txt")
         .to_string();
 
-    emit_progress(app, "read", "Reading log file...", 1);
+    emit_progress(app, "read", "正在读取日志文件...", 1);
     let raw = tokio::fs::read_to_string(&log_path)
         .await
         .with_context(|| format!("reading {}", log_path.display()))?;
@@ -375,14 +375,14 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
     emit_progress(
         app,
         "read",
-        format!("Read {} lines", format_with_commas(total)),
+        format!("已读取 {} 行", format_with_commas(total)),
         2,
     );
 
-    emit_progress(app, "session", "Initializing session...", 3);
+    emit_progress(app, "session", "正在初始化会话...", 3);
     let session = wcl::WclSession::new(&args.game).await?;
 
-    emit_progress(app, "login", "Logging in...", 4);
+    emit_progress(app, "login", "正在登录...", 4);
     let login = session.login(&args.email, &args.password).await?;
     let user_name = login
         .user
@@ -390,27 +390,27 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
         .and_then(|u| u.user_name.as_deref())
         .unwrap_or("?")
         .to_string();
-    emit_progress(app, "login", format!("Logged in as {user_name}"), 5);
+    emit_progress(app, "login", format!("已登录：{user_name}"), 5);
 
-    emit_progress(app, "fetch-parser", "Fetching latest parser...", 6);
+    emit_progress(app, "fetch-parser", "正在获取最新解析器...", 6);
     let bundle = session.fetch_parser_code().await?;
     let parser_version = bundle.parser_version;
     emit_progress(
         app,
         "fetch-parser",
-        format!("Parser v{parser_version} loaded"),
+        format!("解析器 v{parser_version} 已加载"),
         7,
     );
 
     let harness = parser::harness_path(app)?;
-    emit_progress(app, "parser", "Starting parser...", 8);
+    emit_progress(app, "parser", "正在启动解析器...", 8);
     let parser = parser::Parser::spawn(app, &harness, &bundle.gamedata_code, &bundle.parser_code)
         .await?;
     parser.clear_state().await?;
     if let Some(date) = wcl::parse_start_date(&filename) {
         parser.set_start_date(&date).await?;
     }
-    emit_progress(app, "parser", "Parser ready", 9);
+    emit_progress(app, "parser", "解析器就绪", 9);
 
     let mut segment_id: i64 = 1;
     let mut report_code: Option<String> = None;
@@ -429,7 +429,7 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
             emit_progress(
                 app,
                 "parse",
-                format!("Batch {batch_num}/{total_batches} — no fights yet"),
+                format!("批次 {batch_num}/{total_batches} — 暂无战斗"),
                 pct,
             );
             continue;
@@ -452,7 +452,7 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
             emit_progress(
                 app,
                 "report",
-                format!("Report created: {code}"),
+                format!("报告已创建：{code}"),
                 pct,
             );
             report_code = Some(code);
@@ -492,7 +492,7 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
             app,
             "upload",
             format!(
-                "Segment {batch_num}/{total_batches} — {} events",
+                "分段 {batch_num}/{total_batches} — {} 个事件",
                 format_with_commas(evts as usize)
             ),
             pct,
@@ -508,7 +508,7 @@ async fn run_upload(app: &AppHandle, args: UploadArgs) -> Result<()> {
             let _ = app.emit("upload:done", json!({"url": url, "code": code}));
             Ok(())
         }
-        None => Err(anyhow!("No fights found in log file.")),
+        None => Err(anyhow!("日志文件中未找到任何战斗。")),
     }
 }
 

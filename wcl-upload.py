@@ -51,11 +51,11 @@ def _fetch_latest_client_version():
             data = json.loads(resp.read())
         version = data.get('name', '').strip()
         if version:
-            print(f'Fetched latest Archon version: {version}')
+            print(f'已获取最新 Archon 版本：{version}')
             return version
     except Exception as e:
-        print(f'Warning: Could not fetch latest Archon version: {e}')
-    print(f'Using fallback client version: {FALLBACK_CLIENT_VERSION}')
+        print(f'警告：无法获取最新 Archon 版本：{e}')
+    print(f'使用备用客户端版本：{FALLBACK_CLIENT_VERSION}')
     return FALLBACK_CLIENT_VERSION
 
 
@@ -94,8 +94,8 @@ class WCLSession:
             if resp.status_code in (429,) or resp.status_code >= 500:
                 if attempt < MAX_RETRIES:
                     delay = RETRY_BASE_DELAY * (2 ** attempt) + random.uniform(0, 1)
-                    print(f"  HTTP {resp.status_code}, retrying in {delay:.1f}s "
-                          f"(attempt {attempt+1}/{MAX_RETRIES})...")
+                    print(f"  HTTP {resp.status_code}，{delay:.1f} 秒后重试 "
+                          f"（第 {attempt+1}/{MAX_RETRIES} 次）...")
                     time.sleep(delay)
                     continue
             resp.raise_for_status()
@@ -108,7 +108,7 @@ class WCLSession:
         )
         result = resp.json()
         self.user = result.get('user')
-        print(f"Logged in as {self.user['userName']}")
+        print(f"已登录：{self.user['userName']}")
         return result
 
     def create_report(self, filename, start_time, end_time, region=2, visibility=2, guild_id=None, parser_version=PARSER_VERSION):
@@ -187,7 +187,7 @@ def fetch_parser_code(session, base_url, parser_slug):
     m2 = (re.search(rf'src="(https://assets\.rpglogs\.com/js/(?:[\w-]+/)*parser-{re.escape(parser_slug)}[^"]+)"', html)
           or re.search(r'src="(https://assets\.rpglogs\.com/js/(?:[\w-]+/)*parser-[^"]+)"', html))
     if not m2:
-        raise RuntimeError('Could not find parser JS URL in parser page')
+        raise RuntimeError('在解析器页面中找不到解析器 JS 地址')
     parser_url = m2.group(1)
     parser_code = session.get(parser_url, headers={'User-Agent': _user_agent()}).text
 
@@ -215,7 +215,7 @@ class Parser:
         self.proc.stdin.flush()
         ready = self._read_response()
         if not ready.get('ready'):
-            raise RuntimeError(f"Parser failed to start: {ready}")
+            raise RuntimeError(f"解析器启动失败：{ready}")
 
     def _send(self, obj):
         line = json.dumps(obj)
@@ -227,7 +227,7 @@ class Parser:
         line = self.proc.stdout.readline()
         if not line:
             stderr = self.proc.stderr.read()
-            raise RuntimeError(f"Parser process died. stderr: {stderr}")
+            raise RuntimeError(f"解析器进程已退出。stderr：{stderr}")
         return json.loads(line)
 
     def clear_state(self):
@@ -314,25 +314,25 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
     """Main upload flow."""
     filename = os.path.basename(filepath)
 
-    print(f"Reading {filepath}...")
+    print(f"正在读取 {filepath}...")
     with open(filepath, 'r', encoding='utf-8') as f:
         all_lines = [line.rstrip('\n').rstrip('\r') for line in f]
     total_lines = len(all_lines)
-    print(f"  {total_lines} lines")
+    print(f"  共 {total_lines} 行")
 
     # Login first (required to fetch parser)
     session = WCLSession(game)
-    print(f"Logging in to {session.base_url}...")
+    print(f"正在登录 {session.base_url}...")
     session.login(email, password)
 
     # Fetch parser code dynamically from the site
-    print("Fetching latest parser...")
+    print("正在获取最新解析器...")
     gamedata_code, parser_code, parser_version = fetch_parser_code(
         session.session, session.base_url, session.game['parser_slug'])
-    print(f"  Parser v{parser_version} loaded")
+    print(f"  解析器 v{parser_version} 已加载")
 
     # Start parser with fresh code
-    print("Starting parser...")
+    print("正在启动解析器...")
     parser = Parser(gamedata_code, parser_code)
     parser.clear_state()
 
@@ -348,17 +348,17 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
         for batch_start in range(0, total_lines, BATCH_SIZE):
             batch_end = min(batch_start + BATCH_SIZE, total_lines)
             batch = all_lines[batch_start:batch_end]
-            print(f"  Parsing lines {batch_start+1}-{batch_end}/{total_lines}...")
+            print(f"  正在解析第 {batch_start+1}-{batch_end}/{total_lines} 行...")
 
             result = parser.parse_lines(batch, selected_region=region)
             if not result.get('ok'):
-                print(f"  Parse error: {result}")
+                print(f"  解析错误：{result}")
                 return None
 
             # Collect fights
             fights_data = parser.collect_fights(push_fight_if_needed=True)
             if not fights_data.get('ok'):
-                print(f"  Collect fights error: {fights_data}")
+                print(f"  收集战斗数据出错：{fights_data}")
                 return None
 
             if not fights_data['fights']:
@@ -368,18 +368,18 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
             if report_code is None:
                 start_time = fights_data['startTime']
                 end_time = fights_data['endTime']
-                print(f"  Creating report (startTime={start_time})...")
+                print(f"  正在创建报告（startTime={start_time}）...")
                 report_code = session.create_report(
                     filepath, start_time, end_time,
                     region=region, visibility=visibility, guild_id=guild_id,
                     parser_version=parser_version,
                 )
-                print(f"  Report code: {report_code}")
+                print(f"  报告代码：{report_code}")
 
             # Collect and upload master table (skip if IDs unchanged since last batch)
             master_info = parser.collect_master_info()
             if not master_info.get('ok'):
-                print(f"  Master info error: {master_info}")
+                print(f"  主表信息出错：{master_info}")
                 return None
 
             master_ids = (
@@ -395,17 +395,17 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
                     fights_data['gameVersion'],
                 )
                 master_zip = make_zip(master_str)
-                print(f"  Uploading master table (segment {segment_id}, {len(master_zip)} bytes)...")
+                print(f"  正在上传主表（分段 {segment_id}，{len(master_zip)} 字节）...")
                 session.set_master_table(report_code, segment_id, master_zip)
                 last_master_ids = master_ids
             else:
-                print(f"  Master table unchanged, skipping upload")
+                print(f"  主表未变化，跳过上传")
 
             # Build and upload fights segment
             fights_str = build_fights_string(fights_data)
             fights_zip = make_zip(fights_str)
             total_events = sum(f['eventCount'] for f in fights_data['fights'])
-            print(f"  Uploading segment {segment_id} ({total_events} events, {len(fights_zip)} bytes)...")
+            print(f"  正在上传分段 {segment_id}（{total_events} 个事件，{len(fights_zip)} 字节）...")
             segment_id = session.add_segment(
                 report_code, segment_id,
                 fights_data['startTime'],
@@ -413,18 +413,18 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
                 fights_data['mythic'],
                 fights_zip,
             )
-            print(f"  Next segment: {segment_id}")
+            print(f"  下一个分段：{segment_id}")
 
             parser.clear_fights()
 
         if report_code:
-            print(f"Terminating report {report_code}...")
+            print(f"正在结束报告 {report_code}...")
             session.terminate_report(report_code)
             url = f"{session.base_url}/reports/{report_code}"
-            print(f"\nUpload complete! Report URL: {url}")
+            print(f"\n上传完成！报告链接：{url}")
             return url
         else:
-            print("No fights found in log file.")
+            print("日志文件中未找到任何战斗。")
             return None
 
     finally:
@@ -432,21 +432,21 @@ def upload_log(filepath, email, password, region=2, visibility=2, guild_id=None,
 
 
 def main():
-    p = argparse.ArgumentParser(description='Upload combat logs to an RPGLogs site')
-    p.add_argument('logfile', help='Path to the combat log .txt file')
-    p.add_argument('--email', required=True, help='Account email')
-    p.add_argument('--password', required=True, help='Account password')
+    p = argparse.ArgumentParser(description='将战斗日志上传到 RPGLogs 系列网站')
+    p.add_argument('logfile', help='战斗日志 .txt 文件路径')
+    p.add_argument('--email', required=True, help='账号邮箱')
+    p.add_argument('--password', required=True, help='账号密码')
     p.add_argument('--game', default=DEFAULT_GAME, choices=sorted(GAMES.keys()),
-                   help='Target RPGLogs site (warcraft=WarcraftLogs, ff=FFLogs, '
+                   help='目标网站（warcraft=WarcraftLogs, ff=FFLogs, '
                         'eso=ESOLogs, swtor=SWTORLogs, fellowship=FellowshipLogs)')
-    p.add_argument('--region', type=int, default=2, help='Region (WoW: 1=US, 2=EU, 3=KR, 4=TW, 5=CN)')
+    p.add_argument('--region', type=int, default=2, help='服务器区域（魔兽世界：1=美服, 2=欧服, 3=韩服, 4=台服, 5=国服）')
     p.add_argument('--visibility', type=int, default=2,
-                   help='Visibility (0=Public, 1=Private, 2=Unlisted)')
-    p.add_argument('--guild-id', type=int, default=None, help='Guild ID (optional)')
+                   help='可见性（0=公开, 1=私密, 2=不公开列出）')
+    p.add_argument('--guild-id', type=int, default=None, help='公会 ID（可选）')
     args = p.parse_args()
 
     if not os.path.exists(args.logfile):
-        print(f"Error: File not found: {args.logfile}")
+        print(f"错误：找不到文件：{args.logfile}")
         sys.exit(1)
 
     url = upload_log(

@@ -1,47 +1,51 @@
-# combatlog.dev
+# combatlog.dev（中文版）
 
-A privacy-conscious combat log uploader for all RPGLogs games. No telemetry, no analytics, no ads.
+[English](README.en.md) | 简体中文
 
-Supported websites:
+> 本仓库是 [thevinter/combatlog](https://github.com/thevinter/combatlog) 的中文化 fork，界面、进度提示和命令行输出均已翻译为简体中文，功能与上游一致。
 
-- [WarcraftLogs](https://www.warcraftlogs.com)
-- [FFLogs](https://www.fflogs.com/)
-- [ESOLogs](https://www.esologs.com/)
-- [SWTORLogs](https://www.swtorlogs.com/)
+一个注重隐私的战斗日志上传工具，支持所有 RPGLogs 系列网站。无遥测、无统计分析、无广告。
+
+支持的网站：
+
+- [WarcraftLogs](https://www.warcraftlogs.com)（魔兽世界）
+- [FFLogs](https://www.fflogs.com/)（最终幻想14）
+- [ESOLogs](https://www.esologs.com/)（上古卷轴OL）
+- [SWTORLogs](https://www.swtorlogs.com/)（星球大战：旧共和国）
 - [FellowshipLogs](https://www.fellowshiplogs.com/)
 
-## Desktop app
+## 桌面应用
 
-This is the easiest option if you just want to upload logs from your own machine.
+如果你只是想从自己的电脑上传日志，这是最简单的方式。
 
-You can find the installer for your OS on the [Releases](../../releases) page:
+在 [Releases](../../releases) 页面下载对应系统的安装包：
 
-- **Windows** — `.msi` or `.exe` installer
-- **Linux** — `.deb`, `.rpm`, or `.AppImage`
+- **Windows** — `.msi` 或 `.exe` 安装程序
+- **Linux** — `.deb`、`.rpm` 或 `.AppImage`
 
-Credentials stay in local storage on your machine.
+账号凭据只保存在你本机的本地存储中。
 
-## Web UI (self-hosted)
+## 网页版（自行部署）
 
-**Requirements:** Docker + Docker Compose.
+**环境要求：** Docker + Docker Compose。
 
 ```bash
-git clone git@github.com:thevinter/combatlog.git
+git clone <你的 fork 地址>
 cd combatlog
 docker compose -f docker-compose.local.yml up --build
 ```
 
-Then open [http://localhost:5050](http://localhost:5050).
+然后打开 [http://localhost:5050](http://localhost:5050)。
 
-## CLI
+## 命令行
 
-**Requirements:**
+**环境要求：**
 
 - Python 3.10+
 - Node.js 18+
-- `curl_cffi` (`pip install curl_cffi`)
+- `curl_cffi`（`pip install curl_cffi`）
 
-**Usage:**
+**用法：**
 
 ```bash
 python3 wcl-upload.py WoWCombatLog-041225_203000.txt \
@@ -49,26 +53,26 @@ python3 wcl-upload.py WoWCombatLog-041225_203000.txt \
   --password yourpass
 ```
 
-**Options:**
+**参数：**
 
-| Flag           | Default      | Description                                                                                   |
-| -------------- | ------------ | --------------------------------------------------------------------------------------------- |
-| `--email`      | _(required)_ | Account email                                                                                 |
-| `--password`   | _(required)_ | Account password                                                                              |
-| `--game`       | `warcraft`   | `warcraft`, `ff`, `eso`, `swtor`, or `fellowship`                                             |
-| `--region`     | `2`          | WoW: 1=US, 2=EU, 3=KR, 4=TW, 5=CN. Other games might use their own codes (usually 1=NA, 2=EU) |
-| `--visibility` | `2`          | 0=Public, 1=Private, 2=Unlisted                                                               |
-| `--guild-id`   | _none_       | Guild ID to associate the report with                                                         |
+| 参数           | 默认值     | 说明                                                                          |
+| -------------- | ---------- | ----------------------------------------------------------------------------- |
+| `--email`      | _（必填）_ | 账号邮箱                                                                      |
+| `--password`   | _（必填）_ | 账号密码                                                                      |
+| `--game`       | `warcraft` | `warcraft`、`ff`、`eso`、`swtor` 或 `fellowship`                              |
+| `--region`     | `2`        | 魔兽世界：1=美服，2=欧服，3=韩服，4=台服，5=国服。其他游戏可能有各自的代码（通常 1=北美，2=欧洲） |
+| `--visibility` | `2`        | 0=公开，1=私密，2=不公开列出                                                  |
+| `--guild-id`   | _无_       | 报告要关联的公会 ID                                                           |
 
-## Building the desktop app from source
+## 从源码构建桌面应用
 
-If you want to build yourself instead of downloading a release:
+如果你想自己构建而不是下载发布版：
 
 ```bash
 cd app
-bash scripts/prepare-sidecar.sh            # downloads the Node sidecar for your host
-cargo tauri icon src-tauri/icons/icon.png  # first time only
+bash scripts/prepare-sidecar.sh            # 为当前系统下载 Node sidecar
+cargo tauri icon src-tauri/icons/icon.png  # 仅首次需要
 cargo tauri build
 ```
 
-Needs Rust (stable) and, on Linux, the usual webkit2gtk dev packages.
+需要 Rust（stable），在 Linux 上还需要常见的 webkit2gtk 开发包。

@@ -85,7 +85,7 @@ pub async fn run_live_log(
 ) -> Result<()> {
     let dir = PathBuf::from(&args.directory);
     if !dir.is_dir() {
-        return Err(anyhow!("not a directory: {}", dir.display()));
+        return Err(anyhow!("不是目录：{}", dir.display()));
     }
     let pattern = Regex::new(LOG_FILE_PATTERN)?;
 
@@ -96,7 +96,7 @@ pub async fn run_live_log(
         in_progress: false,
     };
 
-    progress.emit("waiting", "Initializing session...");
+    progress.emit("waiting", "正在初始化会话...");
     let session = wcl::WclSession::new(if args.game.is_empty() {
         "warcraft"
     } else {
@@ -104,7 +104,7 @@ pub async fn run_live_log(
     })
     .await?;
 
-    progress.emit("waiting", "Logging in...");
+    progress.emit("waiting", "正在登录...");
     let login = session.login(&args.email, &args.password).await?;
     let user_name = login
         .user
@@ -112,13 +112,13 @@ pub async fn run_live_log(
         .and_then(|u| u.user_name.as_deref())
         .unwrap_or("?")
         .to_string();
-    progress.emit("waiting", format!("Logged in as {user_name}"));
+    progress.emit("waiting", format!("已登录：{user_name}"));
 
-    progress.emit("waiting", "Fetching latest parser...");
+    progress.emit("waiting", "正在获取最新解析器...");
     let bundle = session.fetch_parser_code().await?;
 
     let harness = parser::harness_path(&app)?;
-    progress.emit("waiting", "Starting parser...");
+    progress.emit("waiting", "正在启动解析器...");
     let parser =
         parser::Parser::spawn(&app, &harness, &bundle.gamedata_code, &bundle.parser_code).await?;
 
@@ -136,7 +136,7 @@ pub async fn run_live_log(
             eprintln!("[live] terminate_report failed: {e:#}");
             progress.emit(
                 "error",
-                format!("Report {code} could not be finalized on the server: {e:#}"),
+                format!("报告 {code} 无法在服务器上完成：{e:#}"),
             );
         }
     }
@@ -180,7 +180,7 @@ async fn run_live_session(
         .await?;
     let url = format!("https://www.warcraftlogs.com/reports/{code}");
     let _ = app.emit("live:started", json!({"code": code, "url": url}));
-    progress.emit("waiting", format!("Live report created: {code}"));
+    progress.emit("waiting", format!("实时报告已创建：{code}"));
     *report = Some((code.clone(), url));
 
     if !args.include_entire_file_in_report {
@@ -222,7 +222,7 @@ async fn tail_loop(
     while !cancelled(cancel) {
         let Some(path) = find_newest_log(dir, pattern).await else {
             if current_path.is_none() && !waiting_logged {
-                progress.emit("waiting", "Waiting for a combat log to appear...");
+                progress.emit("waiting", "等待战斗日志出现...");
                 waiting_logged = true;
             }
             idle_sleep(cancel).await;
@@ -258,7 +258,7 @@ async fn tail_loop(
                 parser.set_start_date(&date).await?;
             }
             progress.file = Some(name.clone());
-            progress.emit("tailing", format!("Tailing {name}"));
+            progress.emit("tailing", format!("正在监听 {name}"));
             current_path = Some(path.clone());
             waiting_logged = false;
         }
@@ -274,13 +274,13 @@ async fn tail_loop(
         };
         if chunk.file_size < offset {
             offset = 0;
-            progress.emit("tailing", "Log truncated — reading from the beginning");
+            progress.emit("tailing", "日志被截断 — 从头开始读取");
             continue;
         }
 
         let flush_result = if chunk.lines.is_empty() {
             if dirty && last_data.elapsed() > IDLE_THRESHOLD {
-                progress.emit("idle", "Log idle — flushing current fight");
+                progress.emit("idle", "日志空闲 — 正在提交当前战斗");
                 dirty = false;
                 uploader.upload_part(&[], true, cancel, progress).await
             } else {
@@ -307,7 +307,7 @@ async fn tail_loop(
     if let Some(path) = current_path.as_ref() {
         let size_at_stop = tokio::fs::metadata(path).await.map(|m| m.len()).unwrap_or(0);
         if offset < size_at_stop {
-            progress.emit("uploading", "Stopping — reading the rest of the log...");
+            progress.emit("uploading", "正在停止 — 读取剩余日志...");
             while offset < size_at_stop {
                 let Ok(chunk) = read_chunk(path, offset).await else {
                     break;
@@ -325,7 +325,7 @@ async fn tail_loop(
     }
 
     // final flush so an in-progress fight makes it into the report
-    progress.emit("uploading", "Stopping — flushing final data...");
+    progress.emit("uploading", "正在停止 — 提交最后的数据...");
     if let Err(e) = uploader.upload_part(&[], true, cancel, progress).await {
         eprintln!("[live] final flush failed: {e:#}");
     }
@@ -446,7 +446,7 @@ impl Uploader<'_> {
             if progress.in_progress != has_in_progress {
                 progress.in_progress = has_in_progress;
                 if has_in_progress {
-                    progress.emit("tailing", "Fight in progress");
+                    progress.emit("tailing", "战斗进行中");
                 }
             }
             if !self.args.enable_real_time_uploading || !has_in_progress {
@@ -522,7 +522,7 @@ impl Uploader<'_> {
         if in_progress_count == 0 {
             self.segment_id = next.max(segment_id + 1);
             progress.segments += 1;
-            progress.emit("uploading", format!("Uploaded segment {}", progress.segments));
+            progress.emit("uploading", format!("已上传分段 {}", progress.segments));
         }
         self.parser.clear_fights().await?;
         Ok(())
@@ -560,13 +560,13 @@ where
                     match session.login(email, password).await {
                         Ok(_) => progress.emit(
                             "retrying",
-                            format!("Session expired — logged in again (attempt {attempt})"),
+                            format!("会话已过期 — 已重新登录（第 {attempt} 次尝试）"),
                         ),
                         Err(login_err) => {
                             eprintln!("[live] re-login failed: {login_err:#}");
                             progress.emit(
                                 "retrying",
-                                format!("Session expired, re-login failed (attempt {attempt}): {login_err:#}"),
+                                format!("会话已过期，重新登录失败（第 {attempt} 次尝试）：{login_err:#}"),
                             );
                         }
                     }
@@ -576,7 +576,7 @@ where
                     }
                 } else {
                     eprintln!("[live] upload failed (attempt {attempt}/{LIVE_RETRY_MAX}): {e:#}");
-                    progress.emit("retrying", format!("Upload failed (attempt {attempt}): {e:#}"));
+                    progress.emit("retrying", format!("上传失败（第 {attempt} 次尝试）：{e:#}"));
                     tokio::select! {
                         _ = tokio::time::sleep(LIVE_RETRY_DELAY) => {}
                         _ = cancel.changed() => {}
@@ -587,7 +587,7 @@ where
         }
     }
     Err(match last_err {
-        Some(e) => e.context(format!("upload failed, giving up after {LIVE_RETRY_MAX} attempts")),
-        None => anyhow!("upload failed"),
+        Some(e) => e.context(format!("上传失败，已尝试 {LIVE_RETRY_MAX} 次，放弃")),
+        None => anyhow!("上传失败"),
     })
 }

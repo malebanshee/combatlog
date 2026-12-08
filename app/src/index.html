@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -76,7 +76,7 @@
       }
 
       body {
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-weight: 400;
         background: var(--bg);
         color: var(--text);
@@ -144,7 +144,7 @@
         margin-bottom: 28px;
       }
       .header h1 {
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-weight: 600;
         font-size: 1.45rem;
         letter-spacing: 0.02em;
@@ -324,7 +324,7 @@
         border: none;
         background: transparent;
         color: var(--text-dim);
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-size: 0.78rem;
         font-weight: 500;
         letter-spacing: 0.04em;
@@ -387,7 +387,7 @@
         border-radius: 3px;
         background: var(--input-bg);
         color: var(--text);
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-size: 0.88rem;
         font-weight: 400;
         transition:
@@ -463,7 +463,7 @@
         border-radius: 3px;
         background: transparent;
         color: var(--text-dim);
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-size: 0.72rem;
         cursor: pointer;
         transition: all 0.15s;
@@ -541,7 +541,7 @@
         border-radius: 3px;
         background: var(--accent);
         color: #fff;
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-size: 0.88rem;
         font-weight: 500;
         letter-spacing: 0.04em;
@@ -707,7 +707,7 @@
         border-radius: 3px;
         background: transparent;
         color: var(--text-dim);
-        font-family: "Lexend", sans-serif;
+        font-family: "Lexend", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         font-size: 0.72rem;
         cursor: pointer;
         transition: all 0.15s;
@@ -740,7 +740,7 @@
       class="theme-toggle"
       id="themeToggle"
       type="button"
-      aria-label="Toggle dark mode"
+      aria-label="切换深色模式"
     >
       <span class="theme-toggle-icon sun">&#9728;</span>
       <span class="theme-toggle-icon moon">&#9790;</span>
@@ -750,7 +750,7 @@
         <div class="header">
           <h1>combatlog<em>.dev</em></h1>
           <div class="sub">
-            a privacy conscious uploader for
+            注重隐私的战斗日志上传工具 ·
             <span class="game-picker" id="gamePicker">
               <button
                 type="button"
@@ -759,7 +759,7 @@
                 aria-haspopup="listbox"
                 aria-expanded="false"
               >
-                <span id="gamePickerLabel">WARCRAFT</span>
+                <span id="gamePickerLabel">魔兽世界</span>
                 <svg
                   class="game-picker-arrow"
                   viewBox="0 0 10 6"
@@ -777,7 +777,7 @@
                 class="game-picker-menu"
                 id="gamePickerMenu"
                 role="listbox"
-                aria-label="Select game"
+                aria-label="选择游戏"
               ></ul>
             </span>
           </div>
@@ -786,17 +786,17 @@
         <form id="form" autocomplete="on">
           <div id="loggedInPanel" class="logged-in-panel" style="display: none">
             <div class="logged-in-info">
-              <span class="logged-in-label">Logged in as</span>
+              <span class="logged-in-label">当前登录</span>
               <span class="logged-in-email" id="loggedInEmail"></span>
             </div>
             <button type="button" id="logoutBtn" class="logout-btn">
-              Logout
+              退出登录
             </button>
           </div>
 
           <div id="loginFields">
             <div class="field">
-              <label for="email">Email</label>
+              <label for="email">邮箱</label>
               <input
                 id="email"
                 name="email"
@@ -808,7 +808,7 @@
             </div>
 
             <div class="field">
-              <label for="password">Password</label>
+              <label for="password">密码</label>
               <input
                 id="password"
                 name="password"
@@ -819,7 +819,7 @@
             </div>
 
             <button type="button" id="loginBtn" class="btn btn-secondary">
-              Log in
+              登录
             </button>
             <div id="loginError" class="login-error"></div>
           </div>
@@ -827,39 +827,39 @@
           <div id="uploadSection" style="display: none">
             <div class="mode-switch" id="modeSwitch">
               <button type="button" id="modeUpload" class="active">
-                Upload Log
+                上传日志
               </button>
-              <button type="button" id="modeLive">Live Log</button>
+              <button type="button" id="modeLive">实时日志</button>
             </div>
 
             <div class="field" id="guildField">
-              <label for="guild">Upload to</label>
+              <label for="guild">上传到</label>
               <select id="guild" name="guild"></select>
             </div>
 
             <div class="row field">
               <div class="field">
-                <label for="region">Region</label>
+                <label for="region">服务器区域</label>
                 <select id="region" name="region">
-                  <option value="1">US</option>
-                  <option value="2" selected>EU</option>
-                  <option value="3">KR</option>
-                  <option value="4">TW</option>
-                  <option value="5">CN</option>
+                  <option value="1">美服</option>
+                  <option value="2" selected>欧服</option>
+                  <option value="3">韩服</option>
+                  <option value="4">台服</option>
+                  <option value="5">国服</option>
                 </select>
               </div>
               <div class="field">
-                <label for="visibility">Visibility</label>
+                <label for="visibility">可见性</label>
                 <select id="visibility" name="visibility">
-                  <option value="0">Public</option>
-                  <option value="1">Private</option>
-                  <option value="2" selected>Unlisted</option>
+                  <option value="0">公开</option>
+                  <option value="1">私密</option>
+                  <option value="2" selected>不公开列出</option>
                 </select>
               </div>
             </div>
 
             <div class="field" id="uploadFields">
-              <label>Combat Log</label>
+              <label>战斗日志</label>
               <div class="dropzone" id="dropzone">
                 <svg
                   class="dropzone-icon"
@@ -879,9 +879,8 @@
                   <line x1="15" y1="15" x2="12" y2="12" />
                 </svg>
                 <div class="dropzone-text">
-                  Drop your
-                  <strong id="dropHint">WoWCombatLog</strong> here<br />or click
-                  to browse
+                  将
+                  <strong id="dropHint">WoWCombatLog</strong> 拖到这里<br />或点击选择文件
                 </div>
                 <div class="fileinfo" id="fileinfo"></div>
                 <input type="file" id="logfile" accept=".txt" />
@@ -889,7 +888,7 @@
             </div>
 
             <div class="field" id="liveFields" style="display: none">
-              <label>Log Directory</label>
+              <label>日志目录</label>
               <div class="dropzone" id="liveDropzone">
                 <svg
                   class="dropzone-icon"
@@ -905,22 +904,21 @@
                   />
                 </svg>
                 <div class="dropzone-text">
-                  Drop your <strong>Logs</strong> folder here<br />or click to
-                  browse
+                  将 <strong>Logs</strong> 文件夹拖到这里<br />或点击选择文件夹
                 </div>
                 <div class="fileinfo" id="liveDirInfo"></div>
               </div>
               <label class="checkline">
                 <input type="checkbox" id="includeExisting" />
-                <span>Include existing file contents in the report</span>
+                <span>将文件中已有的内容也加入报告</span>
               </label>
               <label class="checkline">
                 <input type="checkbox" id="fightEndOnly" />
-                <span>Upload only when a fight ends</span>
+                <span>仅在战斗结束时上传</span>
               </label>
             </div>
 
-            <button type="submit" id="btn" class="btn">Upload Log</button>
+            <button type="submit" id="btn" class="btn">上传日志</button>
           </div>
         </form>
 
@@ -933,9 +931,9 @@
         </div>
 
         <div id="result">
-          <div class="label" id="resultLabel">Upload complete</div>
+          <div class="label" id="resultLabel">上传完成</div>
           <a id="report-link" href="#" target="_blank"></a>
-          <button class="copy-btn" id="copyBtn" type="button">Copy URL</button>
+          <button class="copy-btn" id="copyBtn" type="button">复制链接</button>
         </div>
 
         <div id="error-msg"></div>
@@ -977,52 +975,52 @@
       // I omitted ESO's PTS since I have no clue what it is.
       const GAMES = {
         warcraft: {
-          name: "WARCRAFT",
+          name: "魔兽世界",
           logHint: "WoWCombatLog",
           regions: [
-            { v: "1", t: "US" },
-            { v: "2", t: "EU" },
-            { v: "3", t: "KR" },
-            { v: "4", t: "TW" },
-            { v: "5", t: "CN" },
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
           ],
           defaultRegion: "2",
         },
         ff: {
-          name: "FF14",
-          logHint: "FFXIV log",
+          name: "最终幻想14",
+          logHint: "FF14 日志",
           regions: [
-            { v: "1", t: "NA" },
-            { v: "2", t: "EU" },
-            { v: "3", t: "JP" },
-            { v: "6", t: "OC" },
+            { v: "1", t: "北美" },
+            { v: "2", t: "欧洲" },
+            { v: "3", t: "日本" },
+            { v: "6", t: "大洋洲" },
           ],
           defaultRegion: "1",
         },
         eso: {
-          name: "ESO",
-          logHint: "ESO log",
+          name: "上古卷轴OL",
+          logHint: "ESO 日志",
           regions: [
-            { v: "1", t: "NA" },
-            { v: "2", t: "EU" },
+            { v: "1", t: "北美" },
+            { v: "2", t: "欧洲" },
           ],
           defaultRegion: "1",
         },
         swtor: {
-          name: "SWTOR",
-          logHint: "SWTOR log",
+          name: "星球大战：旧共和国",
+          logHint: "SWTOR 日志",
           regions: [
-            { v: "1", t: "NA" },
-            { v: "2", t: "EU" },
+            { v: "1", t: "北美" },
+            { v: "2", t: "欧洲" },
           ],
           defaultRegion: "1",
         },
         fellowship: {
           name: "FELLOWSHIP",
-          logHint: "Fellowship log",
+          logHint: "Fellowship 日志",
           regions: [
-            { v: "1", t: "NA" },
-            { v: "2", t: "EU" },
+            { v: "1", t: "北美" },
+            { v: "2", t: "欧洲" },
           ],
           defaultRegion: "1",
         },
@@ -1115,7 +1113,7 @@
 
       function populateGuilds(items) {
         const prev = guildSel.value;
-        const opts = [{ id: null, label: "Personal Logs", regionId: null }];
+        const opts = [{ id: null, label: "个人日志", regionId: null }];
         for (const it of items || []) {
           if (it.id == null) continue;
           opts.push(it);
@@ -1125,7 +1123,7 @@
           const el = document.createElement("option");
           el.value = o.id == null ? "" : String(o.id);
           el.textContent =
-            o.label || (o.id == null ? "Personal Logs" : "Guild " + o.id);
+            o.label || (o.id == null ? "个人日志" : "公会 " + o.id);
           if (o.regionId != null) el.dataset.regionId = String(o.regionId);
           guildSel.appendChild(el);
         }
@@ -1148,7 +1146,7 @@
         fd.append("game", currentGame);
         const resp = await fetch("/guilds", { method: "POST", body: fd });
         const data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || "Failed to log in");
+        if (!resp.ok) throw new Error(data.error || "登录失败");
         return { userName: data.userName || null, guilds: data.guilds || [] };
       }
 
@@ -1192,17 +1190,17 @@
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
         if (!email || !password) {
-          showLoginError("Enter your email and password.");
+          showLoginError("请输入邮箱和密码。");
           return;
         }
         hideLoginError();
         loginBtn.disabled = true;
-        loginBtn.textContent = "Logging in…";
+        loginBtn.textContent = "正在登录…";
         const reqId = ++guildReqId;
         try {
           const { userName, guilds } = await fetchGuilds(email, password);
           if (!userName) {
-            showLoginError("Login failed — check your email and password.");
+            showLoginError("登录失败 — 请检查邮箱和密码。");
             return;
           }
           localStorage.setItem(guildCacheKey(email), JSON.stringify(guilds));
@@ -1213,12 +1211,12 @@
           const msg = String((err && err.message) || err);
           showLoginError(
             /\b40[013]\b|invalid|password|credential/i.test(msg)
-              ? "Login failed — check your email and password."
-              : "Login failed: " + msg,
+              ? "登录失败 — 请检查邮箱和密码。"
+              : "登录失败：" + msg,
           );
         } finally {
           loginBtn.disabled = false;
-          loginBtn.textContent = "Log in";
+          loginBtn.textContent = "登录";
         }
       }
       loginBtn.addEventListener("click", doLogin);
@@ -1394,7 +1392,7 @@
           m === "upload" ? "block" : "none";
         document.getElementById("liveFields").style.display =
           m === "live" ? "block" : "none";
-        btn.textContent = m === "upload" ? "Upload Log" : "Start Live Logging";
+        btn.textContent = m === "upload" ? "上传日志" : "开始实时记录";
       }
 
       function setModeSwitchEnabled(on) {
@@ -1487,10 +1485,10 @@
       document.getElementById("copyBtn").addEventListener("click", function () {
         const url = document.getElementById("report-link").href;
         navigator.clipboard.writeText(url).then(() => {
-          this.textContent = "Copied";
+          this.textContent = "已复制";
           this.classList.add("copied");
           setTimeout(() => {
-            this.textContent = "Copy URL";
+            this.textContent = "复制链接";
             this.classList.remove("copied");
           }, 1500);
         });
@@ -1514,21 +1512,21 @@
       }
       function resetUI() {
         btn.disabled = true;
-        btn.textContent = "Uploading...";
+        btn.textContent = "上传中...";
         setModeSwitchEnabled(false);
         prog.style.display = "block";
         document.getElementById("barTrack").style.display = "block";
-        document.getElementById("resultLabel").textContent = "Upload complete";
+        document.getElementById("resultLabel").textContent = "上传完成";
         resultEl.style.display = "none";
         errMsg.style.display = "none";
         logEl.textContent = "";
-        statusEl.textContent = "Preparing...";
+        statusEl.textContent = "准备中...";
         bar.style.width = "0%";
         bar.className = "bar-fill";
       }
       function finishUI() {
         btn.disabled = false;
-        btn.textContent = "Upload Log";
+        btn.textContent = "上传日志";
         setModeSwitchEnabled(true);
       }
       function showDone(url) {
@@ -1559,7 +1557,7 @@
 
       function resetLiveUI() {
         btn.disabled = false;
-        btn.textContent = "Stop Live Logging";
+        btn.textContent = "停止实时记录";
         prog.style.display = "block";
         document.getElementById("barTrack").style.display = "none";
         resultEl.style.display = "none";
@@ -1571,7 +1569,7 @@
       function finishLiveUI() {
         liveRunning = false;
         btn.disabled = false;
-        btn.textContent = "Start Live Logging";
+        btn.textContent = "开始实时记录";
         setModeSwitchEnabled(true);
       }
 
@@ -1588,7 +1586,7 @@
         unlisteners.push(
           await listen("live:started", (e) => {
             resultEl.style.display = "block";
-            document.getElementById("resultLabel").textContent = "Live report";
+            document.getElementById("resultLabel").textContent = "实时报告";
             const link = document.getElementById("report-link");
             link.href = e.payload.url;
             link.textContent = e.payload.url;
@@ -1607,9 +1605,9 @@
         unlisteners.push(
           await listen("live:done", (e) => {
             document.getElementById("resultLabel").textContent =
-              "Live log complete";
+              "实时记录已完成";
             appendLog(
-              "Live log ended — " + e.payload.segments + " segments uploaded",
+              "实时记录已结束 — 共上传 " + e.payload.segments + " 个分段",
             );
             finishLiveUI();
             cleanup();
@@ -1618,7 +1616,7 @@
         unlisteners.push(
           await listen("live:error", (e) => {
             showError(e.payload.message);
-            statusEl.textContent = "Live log failed";
+            statusEl.textContent = "实时记录失败";
             finishLiveUI();
             cleanup();
           }),
@@ -1653,8 +1651,8 @@
 
       async function stopLive() {
         btn.disabled = true;
-        btn.textContent = "Stopping...";
-        appendLog("Stopping live log...");
+        btn.textContent = "正在停止...";
+        appendLog("正在停止实时记录...");
         try {
           await invoke("stop_live_log");
         } catch (err) {
@@ -1686,7 +1684,7 @@
           await listen("upload:error", (e) => {
             showError(e.payload.message);
             bar.classList.add("error");
-            statusEl.textContent = "Upload failed";
+            statusEl.textContent = "上传失败";
             finishUI();
             cleanup();
           }),
@@ -1737,7 +1735,7 @@
               const d = JSON.parse(ev.data);
               showError(d.message);
               bar.classList.add("error");
-              statusEl.textContent = "Upload failed";
+              statusEl.textContent = "上传失败";
             } catch {}
             es.close();
             finishUI();
@@ -1756,7 +1754,7 @@
           const pct = (e.loaded / e.total) * 10;
           setBar(pct);
           statusEl.textContent =
-            "Sending file to local server... " +
+            "正在发送文件到本地服务器... " +
             fmtSize(e.loaded) +
             " / " +
             fmtSize(e.total);
@@ -1764,11 +1762,11 @@
         xhr.upload.addEventListener("load", () => {
           setBar(10);
           statusEl.textContent =
-            "File received, starting upload to WarcraftLogs...";
+            "文件已接收，开始上传...";
         });
         xhr.addEventListener("load", () => {
           if (xhr.status !== 200) {
-            let msg = xhr.responseText || "Upload failed";
+            let msg = xhr.responseText || "上传失败";
             try {
               msg = JSON.parse(xhr.responseText).error || msg;
             } catch {}
@@ -1783,9 +1781,9 @@
           }
         });
         xhr.addEventListener("error", () =>
-          fail("Network error during upload"),
+          fail("上传过程中出现网络错误"),
         );
-        xhr.addEventListener("abort", () => fail("Upload aborted"));
+        xhr.addEventListener("abort", () => fail("上传已中止"));
 
         try {
           xhr.send(fd);
@@ -1820,7 +1818,7 @@
         if (!isTauri) {
           const MAX_SIZE = 1024 * 1024 * 1024;
           if (selected.size > MAX_SIZE) {
-            showError("File exceeds the 1 GB size limit.");
+            showError("文件超过 1 GB 大小限制。");
             return;
           }
         }
