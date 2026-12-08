@@ -21,6 +21,12 @@ BATCH_SIZE = 100000
 # differ. The first entry is the default fallback.
 GAMES = {
     'warcraft': {'base_url': 'https://www.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'classic': {'base_url': 'https://classic.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'fresh': {'base_url': 'https://fresh.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'sod': {'base_url': 'https://sod.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'vanilla': {'base_url': 'https://vanilla.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'titan': {'base_url': 'https://cn.titan.warcraftlogs.com', 'parser_slug': 'warcraft'},
+    'forever': {'base_url': 'https://forever.warcraftlogs.com', 'parser_slug': 'warcraft'},
     'ff':       {'base_url': 'https://www.fflogs.com',       'parser_slug': 'ff'},
     'eso':      {'base_url': 'https://www.esologs.com',      'parser_slug': 'eso'},
     'swtor':    {'base_url': 'https://www.swtorlogs.com',    'parser_slug': 'swtor'},
@@ -437,7 +443,8 @@ def main():
     p.add_argument('--email', required=True, help='账号邮箱')
     p.add_argument('--password', required=True, help='账号密码')
     p.add_argument('--game', default=DEFAULT_GAME, choices=sorted(GAMES.keys()),
-                   help='目标网站（warcraft=WarcraftLogs, ff=FFLogs, '
+                   help='目标网站（warcraft=正式服, classic=怀旧服, fresh=周年服, sod=探索赛季, '
+                        'vanilla=经典旧世, titan=时光服, forever=无限服, ff=FFLogs, '
                         'eso=ESOLogs, swtor=SWTORLogs, fellowship=FellowshipLogs)')
     p.add_argument('--region', type=int, default=2, help='服务器区域（魔兽世界：1=美服, 2=欧服, 3=韩服, 4=台服, 5=国服）')
     p.add_argument('--visibility', type=int, default=2,

@@ -759,7 +759,7 @@
                 aria-haspopup="listbox"
                 aria-expanded="false"
               >
-                <span id="gamePickerLabel">魔兽世界</span>
+                <span id="gamePickerLabel">魔兽世界 正式服</span>
                 <svg
                   class="game-picker-arrow"
                   viewBox="0 0 10 6"
@@ -975,7 +975,7 @@
       // I omitted ESO's PTS since I have no clue what it is.
       const GAMES = {
         warcraft: {
-          name: "魔兽世界",
+          name: "魔兽世界 正式服",
           logHint: "WoWCombatLog",
           regions: [
             { v: "1", t: "美服" },
@@ -985,6 +985,72 @@
             { v: "5", t: "国服" },
           ],
           defaultRegion: "2",
+        },
+        classic: {
+          name: "怀旧服",
+          logHint: "WoWCombatLog",
+          regions: [
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
+          ],
+          defaultRegion: "2",
+        },
+        fresh: {
+          name: "周年服",
+          logHint: "WoWCombatLog",
+          regions: [
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
+          ],
+          defaultRegion: "2",
+        },
+        sod: {
+          name: "探索赛季",
+          logHint: "WoWCombatLog",
+          regions: [
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
+          ],
+          defaultRegion: "2",
+        },
+        vanilla: {
+          name: "经典旧世",
+          logHint: "WoWCombatLog",
+          regions: [
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
+          ],
+          defaultRegion: "2",
+        },
+        titan: {
+          name: "时光服",
+          logHint: "WoWCombatLog",
+          regions: [{ v: "5", t: "国服" }],
+          defaultRegion: "5",
+        },
+        forever: {
+          name: "无限服",
+          logHint: "WoWCombatLog",
+          regions: [
+            { v: "1", t: "美服" },
+            { v: "2", t: "欧服" },
+            { v: "3", t: "韩服" },
+            { v: "4", t: "台服" },
+            { v: "5", t: "国服" },
+          ],
+          defaultRegion: "5",
         },
         ff: {
           name: "最终幻想14",
@@ -1025,7 +1091,9 @@
           defaultRegion: "1",
         },
       };
-      const GAME_ORDER = ["warcraft", "ff", "eso", "swtor", "fellowship"];
+      const GAME_ORDER = [
+        "warcraft", "classic", "fresh", "sod", "vanilla", "titan", "forever",
+        "ff", "eso", "swtor", "fellowship"];
       const GAME_KEY = "wcl_game";
       let currentGame = localStorage.getItem(GAME_KEY);
       if (!GAMES[currentGame]) currentGame = "warcraft";
