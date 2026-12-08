@@ -293,24 +293,24 @@ def upload_worker(job_id, filepath, filename, email, password, region, visibilit
         with open(filepath, 'r', encoding='utf-8') as f:
             all_lines = [l.rstrip('\r\n') for l in f]
         total = len(all_lines)
-        emit('progress', {'step': 'read', 'message': f'Read {total:,} lines', 'pct': 2})
+        emit('progress', {'step': 'read', 'message': f'已读取 {total:,} 行', 'pct': 2})
 
         session = WCLSession(game)
         login_result = session.login(email, password)
         username = login_result.get('user', {}).get('userName', '?')
-        emit('progress', {'step': 'login', 'message': f'Logged in as {username}', 'pct': 5})
+        emit('progress', {'step': 'login', 'message': f'已登录：{username}', 'pct': 5})
 
-        emit('progress', {'step': 'fetch-parser', 'message': 'Fetching latest parser...', 'pct': 6})
+        emit('progress', {'step': 'fetch-parser', 'message': '正在获取最新解析器...', 'pct': 6})
         gamedata_code, parser_code, parser_version = fetch_parser_code(
             session.session, session.base_url, session.game['parser_slug'])
-        emit('progress', {'step': 'fetch-parser', 'message': f'Parser v{parser_version} loaded', 'pct': 7})
+        emit('progress', {'step': 'fetch-parser', 'message': f'解析器 v{parser_version} 已加载', 'pct': 7})
 
         parser = Parser(gamedata_code=gamedata_code, parser_code=parser_code)
         parser.clear_state()
         sd = parse_start_date(filename)
         if sd:
             parser.set_start_date(sd)
-        emit('progress', {'step': 'parser', 'message': 'Parser ready', 'pct': 8})
+        emit('progress', {'step': 'parser', 'message': '解析器就绪', 'pct': 8})
 
         segment_id = 1
         report_code = None
@@ -324,17 +324,17 @@ def upload_worker(job_id, filepath, filename, email, password, region, visibilit
 
             r = parser.parse_lines(batch, region=region)
             if not r.get('ok'):
-                emit('error', {'message': f"Parse error: {r.get('error', '?')}"})
+                emit('error', {'message': f"解析错误：{r.get('error', '?')}"})
                 return
 
             fd = parser.collect_fights()
             if not fd.get('ok') or not fd['fights']:
-                emit('progress', {'step': 'parse', 'message': f'Batch {batch_num}/{total_batches} — no fights yet', 'pct': pct})
+                emit('progress', {'step': 'parse', 'message': f'批次 {batch_num}/{total_batches} — 暂无战斗', 'pct': pct})
                 continue
 
             if report_code is None:
                 report_code = session.create_report(filename, fd['startTime'], fd['endTime'], region, visibility, guild_id, parser_version)
-                emit('progress', {'step': 'report', 'message': f'Report created: {report_code}', 'pct': pct})
+                emit('progress', {'step': 'report', 'message': f'报告已创建：{report_code}', 'pct': pct})
 
             mi = parser.collect_master_info()
             master_ids = (mi['lastAssignedActorID'], mi['lastAssignedAbilityID'],
@@ -345,14 +345,14 @@ def upload_worker(job_id, filepath, filename, email, password, region, visibilit
             evts = sum(f['eventCount'] for f in fd['fights'])
             segment_id = session.add_segment(report_code, segment_id, fd['startTime'], fd['endTime'], fd['mythic'], make_zip(build_fights_string(fd)))
             parser.clear_fights()
-            emit('progress', {'step': 'upload', 'message': f'Segment {batch_num}/{total_batches} — {evts:,} events', 'pct': pct})
+            emit('progress', {'step': 'upload', 'message': f'分段 {batch_num}/{total_batches} — {evts:,} 个事件', 'pct': pct})
 
         if report_code:
             session.terminate_report(report_code)
             url = f'{session.base_url}/reports/{report_code}'
             emit('done', {'url': url, 'code': report_code})
         else:
-            emit('error', {'message': 'No fights found in log file.'})
+            emit('error', {'message': '日志文件中未找到任何战斗。'})
 
         parser.close()
 
@@ -366,7 +366,7 @@ def upload_worker(job_id, filepath, filename, email, password, region, visibilit
 
 @app.errorhandler(413)
 def file_too_large(e):
-    return json.dumps({'error': 'File exceeds the 1 GB size limit.'}), 413, {'Content-Type': 'application/json'}
+    return json.dumps({'error': '文件超过 1 GB 大小限制。'}), 413, {'Content-Type': 'application/json'}
 
 
 @app.route('/')
@@ -380,7 +380,7 @@ def guilds():
     password = request.form.get('password', '')
     game = request.form.get('game', DEFAULT_GAME)
     if not email or not password:
-        return json.dumps({'error': 'email and password required'}), 400, {'Content-Type': 'application/json'}
+        return json.dumps({'error': '需要提供邮箱和密码'}), 400, {'Content-Type': 'application/json'}
     try:
         session = WCLSession(game)
         result = session.login(email, password)
@@ -405,7 +405,7 @@ def guilds():
 def upload():
     f = request.files.get('logfile')
     if not f:
-        return 'No file', 400
+        return '未提供文件', 400
 
     email = request.form.get('email', '')
     password = request.form.get('password', '')
@@ -433,7 +433,7 @@ def upload():
 def events(job_id):
     q = jobs.get(job_id)
     if not q:
-        return 'Unknown job', 404
+        return '未知任务', 404
 
     def stream():
         while True:
@@ -448,5 +448,5 @@ def events(job_id):
 
 
 if __name__ == '__main__':
-    print('Starting WarcraftLogs Uploader on http://localhost:5050')
+    print('combatlog.dev 上传工具已启动：http://localhost:5050')
     app.run(host='0.0.0.0', port=5050, debug=False)
